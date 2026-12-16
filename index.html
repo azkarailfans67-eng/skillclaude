@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Skill - Skill Di Claude Gratis 100%</title>
+  <title>Kacaurus Skill</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -71,21 +71,21 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 17px;
+      font-size: 18px;
       color: #111827;
       text-decoration: none;
       cursor: pointer;
     }
 
     .logo-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
       background: linear-gradient(135deg, #f97316, #ec4899);
       display: grid;
       place-items: center;
       color: #fff;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 800;
       box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
       flex-shrink: 0;
@@ -93,7 +93,7 @@
 
     .nav-links {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       list-style: none;
     }
 
@@ -102,17 +102,17 @@
       color: #4b5563;
       font-size: 14px;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      transition: all 0.2s;
+      transition: all 0.25s ease;
       cursor: pointer;
     }
 
     .nav-links a:hover,
     .nav-links a.active {
       color: #111827;
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
     }
 
     .nav-right {
@@ -125,7 +125,7 @@
       padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid #e5e7eb;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       font-size: 13px;
       font-weight: 600;
       color: #374151;
@@ -143,7 +143,7 @@
       font-size: 14px;
       font-weight: 600;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
       border: none;
     }
@@ -154,16 +154,39 @@
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
     }
 
-    /* HALAMAN SWITCHER */
+    /* ANIMASI TRANSISI HALAMAN (HOME <-> SKILL) */
+    @keyframes pageEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardPop {
+      0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .page-view {
       display: none;
     }
 
     .page-view.active {
       display: block;
+      animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* HERO (Home) */
+    /* HERO */
     .hero {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
@@ -188,9 +211,9 @@
     }
 
     .hero h1 {
-      font-size: clamp(34px, 4.6vw, 54px);
+      font-size: clamp(36px, 4.8vw, 56px);
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1.08;
       letter-spacing: -0.03em;
       color: #111827;
       margin-bottom: 20px;
@@ -263,7 +286,7 @@
       font-weight: 600;
       border: 1px solid #e5e7eb;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-      transition: background 0.18s ease, transform 0.18s ease;
+      transition: background 0.2s ease, transform 0.2s ease;
       cursor: pointer;
     }
 
@@ -272,9 +295,30 @@
       transform: translateY(-2px);
     }
 
-    .cta-note {
-      font-size: 13px;
-      color: #6b7280;
+    /* ANIMASI HP & FLOATING CARDS */
+    @keyframes floatCenter {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes floatLeft {
+      0%, 100% { transform: rotate(-7deg) translateY(0px); }
+      50% { transform: rotate(-5deg) translateY(-10px); }
+    }
+
+    @keyframes floatRight {
+      0%, 100% { transform: rotate(7deg) translateY(0px); }
+      50% { transform: rotate(5deg) translateY(-10px); }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseBox {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
     .visual-stage {
@@ -291,14 +335,15 @@
       background: #111827;
       padding: 10px;
       box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+      transition: box-shadow 0.3s ease;
     }
 
     .phone-left {
       width: 215px;
       height: 365px;
       left: 14px;
-      transform: rotate(-7deg);
       z-index: 1;
+      animation: floatLeft 4.8s ease-in-out infinite;
     }
 
     .phone-left .screen {
@@ -317,8 +362,8 @@
       width: 215px;
       height: 365px;
       right: 14px;
-      transform: rotate(7deg);
       z-index: 1;
+      animation: floatRight 5.2s ease-in-out infinite 0.4s;
     }
 
     .phone-right .screen {
@@ -338,6 +383,11 @@
       height: 410px;
       z-index: 3;
       background: #18181b;
+      animation: floatCenter 4s ease-in-out infinite 0.2s;
+    }
+
+    .phone-center:hover {
+      box-shadow: 0 30px 60px rgba(99, 102, 241, 0.28);
     }
 
     .phone-center .screen {
@@ -393,7 +443,14 @@
       display: grid;
       place-items: center;
       font-size: 16px;
+      animation: pulseBox 3s ease-in-out infinite;
     }
+
+    .mock-box:nth-child(2) { animation-delay: 0.3s; }
+    .mock-box:nth-child(3) { animation-delay: 0.6s; }
+    .mock-box:nth-child(4) { animation-delay: 0.9s; }
+    .mock-box:nth-child(5) { animation-delay: 1.2s; }
+    .mock-box:nth-child(6) { animation-delay: 1.5s; }
 
     .mock-download-btn {
       display: block;
@@ -406,6 +463,12 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .mock-download-btn:hover {
+      background: #312e81;
+      transform: scale(1.02);
     }
 
     .float-card {
@@ -419,6 +482,7 @@
       gap: 10px;
       box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
       z-index: 4;
+      animation: floatBadge 3.6s ease-in-out infinite;
     }
 
     .float-top {
@@ -429,6 +493,7 @@
     .float-bottom {
       bottom: 14px;
       right: 10px;
+      animation-delay: 0.7s;
     }
 
     .float-icon {
@@ -453,7 +518,7 @@
       color: #6b7280;
     }
 
-    /* HALAMAN SKILL */
+    /* HALAMAN SKILL (1 KARTU SAJA) */
     .skill-section {
       padding: 28px 0 72px;
     }
@@ -474,34 +539,43 @@
       margin-top: 10px;
     }
 
-    .skill-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+    .single-skill-wrap {
+      max-width: 540px;
+    }
+
+    .page-view.active .skill-card {
+      animation: cardPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
     }
 
     .skill-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border: 1px solid #e5e7eb;
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.07);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px rgba(15, 23, 42, 0.11);
     }
 
     .skill-card h3 {
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      color: #111827;
     }
 
     .skill-card p {
-      font-size: 14px;
-      line-height: 1.6;
+      font-size: 15px;
+      line-height: 1.65;
       color: #4b5563;
     }
 
@@ -517,14 +591,14 @@
 </head>
 <body>
 
-  <div class="bg-watermark">Skill Di Claude Gratis 100%</div>
+  <div class="bg-watermark">Kacaurus Skill</div>
 
   <div class="container">
     <nav>
       <div class="nav-left">
         <a onclick="goTo('home')" class="logo">
-          <span class="logo-icon">S</span>
-          <span>Skill - Skill Di Claude Gratis 100%</span>
+          <span class="logo-icon">K</span>
+          <span>Kacaurus Skill</span>
         </a>
         <ul class="nav-links">
           <li><a id="nav-home" class="active" onclick="goTo('home')">Home</a></li>
@@ -545,28 +619,28 @@
     <section id="page-home" class="page-view active">
       <div class="hero">
         <div>
-          <div class="pill-badge">Gratis 100% • Siap Pakai →</div>
-          <h1>Skill - Skill Di Claude Gratis 100%</h1>
+          <div class="pill-badge">Kacaurus Skill • Claude →</div>
+          <h1>Kacaurus Skill</h1>
           <p class="hero-desc">
-            Akses dan unduh skill untuk Claude secara gratis 100%. Klik <strong>Download Kacaurus Skill</strong> untuk mengambil file dari dalam folder <strong>Kacaurus</strong> atau buka <strong>Lihat Skill</strong> untuk melihat daftar skill.
+            Unduh <strong>Skill Claude Mirip Video Kacaurus</strong> langsung dalam satu klik melalui tombol <strong>Download Kacaurus Skill</strong> atau buka menu <strong>Lihat Skill</strong>.
           </p>
 
           <div class="features-grid">
             <div class="feature-item">
-              <span class="feature-icon icon-pink">⚡</span>
-              <span>Gratis 100%</span>
+              <span class="feature-icon icon-pink">🎬</span>
+              <span>Mirip Video Kacaurus</span>
             </div>
             <div class="feature-item">
-              <span class="feature-icon icon-purple">📦</span>
-              <span>Paket Skill Claude</span>
+              <span class="feature-icon icon-purple">📄</span>
+              <span>kacaurus-skill.md</span>
             </div>
             <div class="feature-item">
-              <span class="feature-icon icon-rose">🛡️</span>
+              <span class="feature-icon icon-rose">⚡</span>
               <span>Unduh Instan</span>
             </div>
             <div class="feature-item">
               <span class="feature-icon icon-violet">✨</span>
-              <span>Siap Langsung Dipakai</span>
+              <span>Siap Pakai di Claude</span>
             </div>
           </div>
 
@@ -579,16 +653,15 @@
               <span>⊞</span>
               <span>Lihat Skill</span>
             </button>
-            <span class="cta-note">100% Gratis</span>
           </div>
         </div>
 
         <div class="visual-stage">
           <div class="float-card float-top">
-            <div class="float-icon icon-pink">⚡</div>
+            <div class="float-icon icon-pink">🎬</div>
             <div class="float-text">
-              <strong>Skill Claude Gratis</strong>
-              <span>100% siap digunakan</span>
+              <strong>Mirip Video Kacaurus</strong>
+              <span>Siap digunakan</span>
             </div>
           </div>
 
@@ -596,8 +669,8 @@
             <div class="screen">
               <span class="mock-tag">Home</span>
               <div>
-                <p style="font-size: 13px; opacity: 0.85;">Halaman Awal</p>
-                <h3 style="font-size: 20px; margin-top: 4px;">Gratis 100%</h3>
+                <p style="font-size: 13px; opacity: 0.85;">Claude Skill</p>
+                <h3 style="font-size: 20px; margin-top: 4px;">Kacaurus</h3>
               </div>
             </div>
           </div>
@@ -606,14 +679,14 @@
             <div class="screen">
               <div>
                 <p style="font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 8px;">SKILL</p>
-                <div class="mock-title">Skill di Claude <span>Gratis 100%</span></div>
+                <div class="mock-title">Skill Claude <span>Kacaurus</span></div>
                 <div class="mock-grid">
-                  <div class="mock-box">⚡</div>
+                  <div class="mock-box">🎬</div>
                   <div class="mock-box">🤖</div>
                   <div class="mock-box">🚀</div>
                   <div class="mock-box">🎯</div>
                   <div class="mock-box">💎</div>
-                  <div class="mock-box">✨</div>
+                  <div class="mock-box">📄</div>
                 </div>
               </div>
               <a onclick="downloadSkill()" class="mock-download-btn">Download Kacaurus Skill</a>
@@ -633,57 +706,33 @@
           <div class="float-card float-bottom">
             <div class="float-icon" style="background: #10b981;">✓</div>
             <div class="float-text">
-              <strong>Kacaurus Ready</strong>
-              <span>Folder: Kacaurus/</span>
+              <strong>File Siap Unduh</strong>
+              <span>kacaurus-skill.md</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- HALAMAN SKILL -->
+    <!-- HALAMAN SKILL (SATU KARTU SAJA) -->
     <section id="page-skill" class="page-view">
       <div class="skill-section">
         <div class="skill-header">
           <div>
-            <div class="pill-badge">Koleksi Lengkap • Skill</div>
-            <h2>Daftar Skill Di Claude Gratis 100%</h2>
+            <div class="pill-badge">Koleksi • Skill</div>
+            <h2>Daftar Skill</h2>
           </div>
           <button onclick="goTo('home')" class="btn-light">← Kembali ke Home</button>
         </div>
 
-        <div class="skill-cards">
+        <div class="single-skill-wrap">
           <div class="skill-card">
             <div>
-              <span class="pill-badge" style="margin-bottom: 12px;">⚡ Paket Utama</span>
-              <h3>Kacaurus Skill Pack</h3>
-              <p>Paket lengkap skill Claude siap pakai dari dalam folder <strong>Kacaurus</strong>. Gratis 100% tanpa batas.</p>
+              <span class="pill-badge" style="margin-bottom: 14px;">🎬 Claude Skill</span>
+              <h3>Skill Claude Mirip Video Kacaurus</h3>
+              <p>File skill khusus untuk Claude dengan gaya seperti video Kacaurus (<strong>kacaurus-skill.md</strong>). Klik tombol di bawah untuk langsung mengunduh.</p>
             </div>
-            <button onclick="downloadSkill()" class="btn-dark">
-              <span>⬇</span>
-              <span>Download Kacaurus Skill</span>
-            </button>
-          </div>
-
-          <div class="skill-card">
-            <div>
-              <span class="pill-badge" style="margin-bottom: 12px;">🤖 Otomatisasi</span>
-              <h3>Claude Workflow Skill</h3>
-              <p>Membantu mempercepat alur kerja, struktur prompt, dan instruksi otomatis di Claude.</p>
-            </div>
-            <button onclick="downloadSkill()" class="btn-dark">
-              <span>⬇</span>
-              <span>Download Kacaurus Skill</span>
-            </button>
-          </div>
-
-          <div class="skill-card">
-            <div>
-              <span class="pill-badge" style="margin-bottom: 12px;">✨ Produktivitas</span>
-              <h3>Claude Builder Skill</h3>
-              <p>Template skill untuk membuat kode, dokumen, dan analisis lebih rapi dalam satu paket.</p>
-            </div>
-            <button onclick="downloadSkill()" class="btn-dark">
+            <button onclick="downloadSkill()" class="btn-dark btn-dark-lg" style="width: fit-content;">
               <span>⬇</span>
               <span>Download Kacaurus Skill</span>
             </button>
@@ -694,20 +743,18 @@
   </div>
 
   <script>
-    // Ambil path asli index.html (misal: /D:/Downloads/Webb/index.html)
     const rawPath = window.location.pathname;
     const baseIndexPath = rawPath.includes('index.html')
       ? rawPath.slice(0, rawPath.indexOf('index.html') + 'index.html'.length)
       : rawPath.replace(/\/$/, '') + '/index.html';
 
-    // Path asli ke file di folder Kacaurus (sejajar dengan index.html)
-    // GANTI "file-kamu.zip" sesuai nama file asli di dalam folder Kacaurus!
-    const fileUrl = new URL('Kacaurus/file-kamu.zip', window.location.protocol + '//' + window.location.host + baseIndexPath).href;
+    // Mengarah langsung ke file kacaurus-skill.md sejajar dengan index.html
+    const fileUrl = new URL('kacaurus-skill.md', window.location.protocol + '//' + window.location.host + baseIndexPath).href;
 
     function downloadSkill() {
       const a = document.createElement('a');
       a.href = fileUrl;
-      a.download = '';
+      a.download = 'kacaurus-skill.md';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -715,15 +762,22 @@
 
     function setActiveView(route) {
       const isSkill = route === 'skill';
-      document.getElementById('page-home').classList.toggle('active', !isSkill);
-      document.getElementById('page-skill').classList.toggle('active', isSkill);
+      const pageHome = document.getElementById('page-home');
+      const pageSkill = document.getElementById('page-skill');
+
+      // Reset animasi tiap kali berpindah halaman
+      pageHome.classList.remove('active');
+      pageSkill.classList.remove('active');
+      void document.body.offsetWidth;
+
+      pageHome.classList.toggle('active', !isSkill);
+      pageSkill.classList.toggle('active', isSkill);
       document.getElementById('nav-home').classList.toggle('active', !isSkill);
       document.getElementById('nav-skill').classList.toggle('active', isSkill);
     }
 
     function goTo(route) {
       setActiveView(route);
-      // Jika Home: tetap .../index.html | Jika Skill: .../index.html/skill
       const newUrl = route === 'skill' ? baseIndexPath + '/skill' : baseIndexPath;
       history.pushState({ route }, '', newUrl);
       window.scrollTo({ top: 0, behavior: 'smooth' });
