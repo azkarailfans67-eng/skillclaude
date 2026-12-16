@@ -216,7 +216,7 @@
       font-size: 13px;
       font-weight: 600;
       color: #374151;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
 
@@ -547,8 +547,10 @@
       margin-top: 10px;
     }
 
-    .single-skill-wrap {
-      max-width: 580px;
+    .skill-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
     }
 
     .page-view.active .skill-card {
@@ -574,14 +576,57 @@
       box-shadow: 0 22px 44px rgba(15, 23, 42, 0.11);
     }
 
-    .skill-preview-img {
+    .result-label {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    .skill-preview-video {
       width: 100%;
-      max-height: 280px;
+      height: 220px;
       object-fit: cover;
       border-radius: 16px;
       border: 1px solid #e5e7eb;
+      background: #0f172a;
+      display: block;
+    }
+
+    .video-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
       margin-bottom: 16px;
+    }
+
+    .btn-pause-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-pause-toggle:hover {
       background: #f3f4f6;
+      transform: translateY(-1px);
+    }
+
+    .video-status {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
     }
 
     .skill-card h3 {
@@ -644,10 +689,11 @@
     <section id="page-home" class="page-view active">
       <div class="hero">
         <div>
-          <div class="pill-badge">Claude AI Skill →</div>
+          <div class="pill-badge">Hasil Skill Dari Claude</div>
+          <div class="pill-badge" style="margin-left: 6px;">Claude AI Skill →</div>
           <h1>Claude AI Skill</h1>
           <p class="hero-desc">
-            Buka menu <strong>Lihat Skill</strong> untuk melihat <strong>Kacaurus Skill</strong> lengkap dengan foto dan penjelasan cara pakainya.
+            Buka menu <strong>Lihat Skill</strong> untuk melihat <strong>Kacaurus Skill</strong> dan <strong>Stick Figure Skill</strong> lengkap dengan video hasil skill dari Claude yang bisa diputar maupun di-pause.
           </p>
 
           <div class="features-grid">
@@ -656,12 +702,12 @@
               <span>Kacaurus Skill</span>
             </div>
             <div class="feature-item">
-              <span class="feature-icon icon-purple">⚡</span>
-              <span>Cara Pakai Jelas</span>
+              <span class="feature-icon icon-purple">✏️</span>
+              <span>Stick Figure Skill</span>
             </div>
             <div class="feature-item">
-              <span class="feature-icon icon-rose">🖼️</span>
-              <span>Preview image1.png</span>
+              <span class="feature-icon icon-rose">▶️</span>
+              <span>Video Bisa Di-Pause</span>
             </div>
             <div class="feature-item">
               <span class="feature-icon icon-violet">✨</span>
@@ -681,7 +727,7 @@
           <div class="float-card float-top">
             <div class="float-icon icon-pink">🎬</div>
             <div class="float-text">
-              <strong>Kacaurus Skill</strong>
+              <strong>Hasil Skill Dari Claude</strong>
               <span>Claude AI Skill</span>
             </div>
           </div>
@@ -690,8 +736,8 @@
             <div class="screen">
               <span class="mock-tag">Home</span>
               <div>
-                <p style="font-size: 13px; opacity: 0.85;">Claude AI Skill</p>
-                <h3 style="font-size: 20px; margin-top: 4px;">Kacaurus</h3>
+                <p style="font-size: 13px; opacity: 0.85;">Hasil Skill Dari Claude</p>
+                <h3 style="font-size: 20px; margin-top: 4px;">Kacaurus Skill</h3>
               </div>
             </div>
           </div>
@@ -699,12 +745,12 @@
           <div class="phone-card phone-center">
             <div class="screen">
               <div>
-                <p style="font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 8px;">SKILL</p>
+                <p style="font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 8px;">HASIL SKILL DARI CLAUDE</p>
                 <div class="mock-title">Claude AI <span>Skill</span></div>
                 <div class="mock-grid">
                   <div class="mock-box">🎬</div>
-                  <div class="mock-box">⚡</div>
-                  <div class="mock-box">🖼️</div>
+                  <div class="mock-box">✏️</div>
+                  <div class="mock-box">▶️</div>
                   <div class="mock-box">🎯</div>
                   <div class="mock-box">💎</div>
                   <div class="mock-box">✨</div>
@@ -718,8 +764,8 @@
             <div class="screen">
               <span class="mock-tag">Skill</span>
               <div>
-                <p style="font-size: 13px; opacity: 0.85;">Koleksi</p>
-                <h3 style="font-size: 20px; margin-top: 4px;">Lihat Skill</h3>
+                <p style="font-size: 13px; opacity: 0.85;">Hasil Skill Dari Claude</p>
+                <h3 style="font-size: 20px; margin-top: 4px;">Stick Figure Skill</h3>
               </div>
             </div>
           </div>
@@ -727,8 +773,8 @@
           <div class="float-card float-bottom">
             <div class="float-icon" style="background: #10b981;">✓</div>
             <div class="float-text">
-              <strong>Kacaurus Skill</strong>
-              <span>Siap dilihat</span>
+              <strong>Hasil Skill Dari Claude</strong>
+              <span>video1.mp4 &amp; video2.mp4</span>
             </div>
           </div>
         </div>
@@ -739,26 +785,56 @@
       <div class="skill-section">
         <div class="skill-header">
           <div>
-            <div class="pill-badge">Claude AI Skill • Skill</div>
+            <div class="pill-badge">Hasil Skill Dari Claude • Skill</div>
             <h2>Daftar Skill</h2>
           </div>
           <button onclick="goTo('home')" class="btn-light">← Kembali ke Home</button>
         </div>
 
-        <div class="single-skill-wrap">
+        <div class="skill-cards-grid">
           <div class="skill-card">
             <div>
-              <img src="image1.png" alt="Kacaurus Skill" class="skill-preview-img" />
+              <span class="result-label">Hasil Skill Dari Claude</span>
+              <video id="vid-kacaurus" class="skill-preview-video" src="video1.mp4" controls playsinline preload="metadata"></video>
+              <div class="video-controls-bar">
+                <button type="button" id="btn-toggle-kacaurus" onclick="toggleVideo('vid-kacaurus', 'btn-toggle-kacaurus', 'status-kacaurus')" class="btn-pause-toggle">
+                  <span>⏸</span>
+                  <span>Pause</span>
+                </button>
+                <span id="status-kacaurus" class="video-status">Siap diputar</span>
+              </div>
               <span class="pill-badge" style="margin-bottom: 12px;">🎬 Claude AI Skill</span>
               <h3>Kacaurus Skill</h3>
               <div class="how-to-box">
                 <strong>Cara pakai:</strong>
-                <!-- Tulis/ubah penjelasan cara pakai Kacaurus Skill di bawah ini sesuai keinginanmu -->
-                Masukkan instruksi atau konsep konten yang ingin dibuat di Claude sesuai gaya Kacaurus, lalu ikuti langkah-langkah skill yang tersedia.
+                Masukkan ide atau topik konten yang ingin dibuat di Claude sesuai gaya Kacaurus, lalu ikuti langkah-langkah skill yang digunakan.
               </div>
             </div>
-            <button id="buy-skill-btn" onclick="setComingSoon()" class="btn-dark btn-dark-lg" style="width: fit-content;">
+            <button id="buy-kacaurus-btn" onclick="setComingSoon('buy-kacaurus-btn')" class="btn-dark btn-dark-lg" style="width: fit-content;">
               <span>Beli Kacaurus Skill</span>
+            </button>
+          </div>
+
+          <div class="skill-card">
+            <div>
+              <span class="result-label">Hasil Skill Dari Claude</span>
+              <video id="vid-stickfigure" class="skill-preview-video" src="video2.mp4" controls playsinline preload="metadata"></video>
+              <div class="video-controls-bar">
+                <button type="button" id="btn-toggle-stickfigure" onclick="toggleVideo('vid-stickfigure', 'btn-toggle-stickfigure', 'status-stickfigure')" class="btn-pause-toggle">
+                  <span>⏸</span>
+                  <span>Pause</span>
+                </button>
+                <span id="status-stickfigure" class="video-status">Siap diputar</span>
+              </div>
+              <span class="pill-badge" style="margin-bottom: 12px;">✏️ Claude AI Skill</span>
+              <h3>Stick Figure Skill</h3>
+              <div class="how-to-box">
+                <strong>Cara pakai:</strong>
+                Masukkan adegan atau konsep karakter stick figure yang ingin dibuat di Claude, lalu jalankan sesuai langkah skill.
+              </div>
+            </div>
+            <button id="buy-stickfigure-btn" onclick="setComingSoon('buy-stickfigure-btn')" class="btn-dark btn-dark-lg" style="width: fit-content;">
+              <span>Beli Stick Figure Skill</span>
             </button>
           </div>
         </div>
@@ -775,14 +851,65 @@
       ? rawPath.slice(0, rawPath.indexOf('index.html') + 'index.html'.length)
       : rawPath.replace(/\/$/, '') + '/index.html';
 
-    function setComingSoon() {
-      const btn = document.getElementById('buy-skill-btn');
+    function toggleVideo(videoId, btnId, statusId) {
+      const video = document.getElementById(videoId);
+      const btn = document.getElementById(btnId);
+      const status = document.getElementById(statusId);
+      if (!video) return;
+
+      if (video.paused) {
+        video.play();
+        btn.innerHTML = '<span>⏸</span><span>Pause</span>';
+        if (status) status.textContent = 'Sedang diputar';
+      } else {
+        video.pause();
+        btn.innerHTML = '<span>▶</span><span>Play</span>';
+        if (status) status.textContent = 'Di-pause';
+      }
+    }
+
+    function syncVideoEvents(videoId, btnId, statusId) {
+      const video = document.getElementById(videoId);
+      const btn = document.getElementById(btnId);
+      const status = document.getElementById(statusId);
+      if (!video || !btn) return;
+
+      video.addEventListener('play', () => {
+        btn.innerHTML = '<span>⏸</span><span>Pause</span>';
+        if (status) status.textContent = 'Sedang diputar';
+      });
+
+      video.addEventListener('pause', () => {
+        btn.innerHTML = '<span>▶</span><span>Play</span>';
+        if (status) status.textContent = 'Di-pause';
+      });
+
+      video.addEventListener('ended', () => {
+        btn.innerHTML = '<span>▶</span><span>Play</span>';
+        if (status) status.textContent = 'Selesai';
+      });
+    }
+
+    function pauseAllVideos() {
+      ['vid-kacaurus', 'vid-stickfigure'].forEach((id) => {
+        const v = document.getElementById(id);
+        if (v && !v.paused) v.pause();
+      });
+    }
+
+    syncVideoEvents('vid-kacaurus', 'btn-toggle-kacaurus', 'status-kacaurus');
+    syncVideoEvents('vid-stickfigure', 'btn-toggle-stickfigure', 'status-stickfigure');
+
+    function setComingSoon(buttonId) {
+      const btn = document.getElementById(buttonId);
       btn.textContent = 'Coming Soon';
       btn.classList.add('btn-coming-soon');
     }
 
     function setActiveView(route) {
       const isSkill = route === 'skill';
+      if (!isSkill) pauseAllVideos();
+
       const pageHome = document.getElementById('page-home');
       const pageSkill = document.getElementById('page-skill');
 
