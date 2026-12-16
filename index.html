@@ -154,7 +154,6 @@
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
     }
 
-    /* ANIMASI TRANSISI HALAMAN (HOME <-> SKILL) */
     @keyframes pageEnter {
       0% {
         opacity: 0;
@@ -186,7 +185,6 @@
       animation: pageEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* HERO */
     .hero {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
@@ -295,7 +293,6 @@
       transform: translateY(-2px);
     }
 
-    /* ANIMASI HP & FLOATING CARDS */
     @keyframes floatCenter {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-12px); }
@@ -518,7 +515,6 @@
       color: #6b7280;
     }
 
-    /* HALAMAN SKILL (1 KARTU SAJA) */
     .skill-section {
       padding: 28px 0 72px;
     }
@@ -591,7 +587,7 @@
 </head>
 <body>
 
-  <div class="bg-watermark">Kacaurus Skill</div>
+  <div class="bg-watermark">Claude AI Skill</div>
 
   <div class="container">
     <nav>
@@ -615,12 +611,11 @@
       </div>
     </nav>
 
-    <!-- HALAMAN HOME -->
     <section id="page-home" class="page-view active">
       <div class="hero">
         <div>
-          <div class="pill-badge">Kacaurus Skill • Claude →</div>
-          <h1>Kacaurus Skill</h1>
+          <div class="pill-badge">Claude AI Skill →</div>
+          <h1>Claude AI Skill</h1>
           <p class="hero-desc">
             Unduh <strong>Skill Claude Mirip Video Kacaurus</strong> langsung dalam satu klik melalui tombol <strong>Download Kacaurus Skill</strong> atau buka menu <strong>Lihat Skill</strong>.
           </p>
@@ -640,7 +635,7 @@
             </div>
             <div class="feature-item">
               <span class="feature-icon icon-violet">✨</span>
-              <span>Siap Pakai di Claude</span>
+              <span>Claude AI Skill</span>
             </div>
           </div>
 
@@ -661,7 +656,7 @@
             <div class="float-icon icon-pink">🎬</div>
             <div class="float-text">
               <strong>Mirip Video Kacaurus</strong>
-              <span>Siap digunakan</span>
+              <span>Claude AI Skill</span>
             </div>
           </div>
 
@@ -669,7 +664,7 @@
             <div class="screen">
               <span class="mock-tag">Home</span>
               <div>
-                <p style="font-size: 13px; opacity: 0.85;">Claude Skill</p>
+                <p style="font-size: 13px; opacity: 0.85;">Claude AI Skill</p>
                 <h3 style="font-size: 20px; margin-top: 4px;">Kacaurus</h3>
               </div>
             </div>
@@ -679,7 +674,7 @@
             <div class="screen">
               <div>
                 <p style="font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 8px;">SKILL</p>
-                <div class="mock-title">Skill Claude <span>Kacaurus</span></div>
+                <div class="mock-title">Claude AI <span>Skill</span></div>
                 <div class="mock-grid">
                   <div class="mock-box">🎬</div>
                   <div class="mock-box">🤖</div>
@@ -714,12 +709,11 @@
       </div>
     </section>
 
-    <!-- HALAMAN SKILL (SATU KARTU SAJA) -->
     <section id="page-skill" class="page-view">
       <div class="skill-section">
         <div class="skill-header">
           <div>
-            <div class="pill-badge">Koleksi • Skill</div>
+            <div class="pill-badge">Claude AI Skill • Skill</div>
             <h2>Daftar Skill</h2>
           </div>
           <button onclick="goTo('home')" class="btn-light">← Kembali ke Home</button>
@@ -728,7 +722,7 @@
         <div class="single-skill-wrap">
           <div class="skill-card">
             <div>
-              <span class="pill-badge" style="margin-bottom: 14px;">🎬 Claude Skill</span>
+              <span class="pill-badge" style="margin-bottom: 14px;">🎬 Claude AI Skill</span>
               <h3>Skill Claude Mirip Video Kacaurus</h3>
               <p>File skill khusus untuk Claude dengan gaya seperti video Kacaurus (<strong>kacaurus-skill.md</strong>). Klik tombol di bawah untuk langsung mengunduh.</p>
             </div>
@@ -743,21 +737,47 @@
   </div>
 
   <script>
-    const rawPath = window.location.pathname;
+    const initialHref = window.location.href.split('?')[0].split('#')[0];
+    const cleanBaseHref = initialHref.replace(/\/(home|skill)\/?$/, '');
+    const rawPath = new URL(cleanBaseHref).pathname;
+
     const baseIndexPath = rawPath.includes('index.html')
       ? rawPath.slice(0, rawPath.indexOf('index.html') + 'index.html'.length)
       : rawPath.replace(/\/$/, '') + '/index.html';
 
-    // Mengarah langsung ke file kacaurus-skill.md sejajar dengan index.html
-    const fileUrl = new URL('kacaurus-skill.md', window.location.protocol + '//' + window.location.host + baseIndexPath).href;
+    const folderUrl = cleanBaseHref.endsWith('/')
+      ? cleanBaseHref
+      : cleanBaseHref.slice(0, cleanBaseHref.lastIndexOf('/') + 1);
 
-    function downloadSkill() {
+    const fileUrl = new URL('kacaurus-skill.md', folderUrl).href;
+
+    async function downloadSkill() {
+      try {
+        const res = await fetch(fileUrl, { cache: 'no-store' });
+        if (!res.ok) {
+          const rawRes = await fetch('https://raw.githubusercontent.com/azkarailfans67-eng/skillclaude/main/kacaurus-skill.md', { cache: 'no-store' });
+          if (!rawRes.ok) throw new Error('File tidak ditemukan');
+          const text = await rawRes.text();
+          triggerBlobDownload(text, 'kacaurus-skill.md');
+          return;
+        }
+        const text = await res.text();
+        triggerBlobDownload(text, 'kacaurus-skill.md');
+      } catch (err) {
+        alert('Gagal mengunduh kacaurus-skill.md: ' + err.message);
+      }
+    }
+
+    function triggerBlobDownload(content, filename) {
+      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = fileUrl;
-      a.download = 'kacaurus-skill.md';
+      a.href = blobUrl;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
     }
 
     function setActiveView(route) {
@@ -765,7 +785,6 @@
       const pageHome = document.getElementById('page-home');
       const pageSkill = document.getElementById('page-skill');
 
-      // Reset animasi tiap kali berpindah halaman
       pageHome.classList.remove('active');
       pageSkill.classList.remove('active');
       void document.body.offsetWidth;
