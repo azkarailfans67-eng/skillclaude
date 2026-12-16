@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kacaurus Skill</title>
+  <title>Claude AI Skill</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -152,6 +152,18 @@
       background: #292929;
       transform: translateY(-2px);
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-coming-soon {
+      background: #374151;
+      color: #f9fafb;
+      cursor: default;
+    }
+
+    .btn-coming-soon:hover {
+      background: #374151;
+      transform: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
     }
 
     @keyframes pageEnter {
@@ -536,7 +548,7 @@
     }
 
     .single-skill-wrap {
-      max-width: 540px;
+      max-width: 580px;
     }
 
     .page-view.active .skill-card {
@@ -544,22 +556,32 @@
     }
 
     .skill-card {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border: 1px solid #e5e7eb;
       border-radius: 22px;
-      padding: 28px;
+      padding: 24px;
       box-shadow: 0 16px 36px rgba(15, 23, 42, 0.07);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
+      gap: 20px;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .skill-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 22px 44px rgba(15, 23, 42, 0.11);
+    }
+
+    .skill-preview-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      margin-bottom: 16px;
+      background: #f3f4f6;
     }
 
     .skill-card h3 {
@@ -569,10 +591,18 @@
       color: #111827;
     }
 
-    .skill-card p {
-      font-size: 15px;
+    .how-to-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
       line-height: 1.65;
-      color: #4b5563;
+      color: #1f2937;
+    }
+
+    .how-to-box strong {
+      color: #111827;
     }
 
     @media (max-width: 920px) {
@@ -593,8 +623,8 @@
     <nav>
       <div class="nav-left">
         <a onclick="goTo('home')" class="logo">
-          <span class="logo-icon">K</span>
-          <span>Kacaurus Skill</span>
+          <span class="logo-icon">C</span>
+          <span>Claude AI Skill</span>
         </a>
         <ul class="nav-links">
           <li><a id="nav-home" class="active" onclick="goTo('home')">Home</a></li>
@@ -604,9 +634,9 @@
 
       <div class="nav-right">
         <span class="lang-pill">ID</span>
-        <button onclick="downloadSkill()" class="btn-dark">
-          <span>⬇</span>
-          <span>Download Kacaurus Skill</span>
+        <button onclick="goTo('skill')" class="btn-dark">
+          <span>⊞</span>
+          <span>Lihat Skill</span>
         </button>
       </div>
     </nav>
@@ -617,21 +647,21 @@
           <div class="pill-badge">Claude AI Skill →</div>
           <h1>Claude AI Skill</h1>
           <p class="hero-desc">
-            Unduh <strong>Skill Claude Mirip Video Kacaurus</strong> langsung dalam satu klik melalui tombol <strong>Download Kacaurus Skill</strong> atau buka menu <strong>Lihat Skill</strong>.
+            Buka menu <strong>Lihat Skill</strong> untuk melihat <strong>Kacaurus Skill</strong> lengkap dengan foto dan penjelasan cara pakainya.
           </p>
 
           <div class="features-grid">
             <div class="feature-item">
               <span class="feature-icon icon-pink">🎬</span>
-              <span>Mirip Video Kacaurus</span>
+              <span>Kacaurus Skill</span>
             </div>
             <div class="feature-item">
-              <span class="feature-icon icon-purple">📄</span>
-              <span>kacaurus-skill.md</span>
+              <span class="feature-icon icon-purple">⚡</span>
+              <span>Cara Pakai Jelas</span>
             </div>
             <div class="feature-item">
-              <span class="feature-icon icon-rose">⚡</span>
-              <span>Unduh Instan</span>
+              <span class="feature-icon icon-rose">🖼️</span>
+              <span>Preview image1.png</span>
             </div>
             <div class="feature-item">
               <span class="feature-icon icon-violet">✨</span>
@@ -640,11 +670,7 @@
           </div>
 
           <div class="cta-row">
-            <button onclick="downloadSkill()" class="btn-dark btn-dark-lg">
-              <span>⬇</span>
-              <span>Download Kacaurus Skill</span>
-            </button>
-            <button onclick="goTo('skill')" class="btn-light">
+            <button onclick="goTo('skill')" class="btn-dark btn-dark-lg">
               <span>⊞</span>
               <span>Lihat Skill</span>
             </button>
@@ -655,7 +681,7 @@
           <div class="float-card float-top">
             <div class="float-icon icon-pink">🎬</div>
             <div class="float-text">
-              <strong>Mirip Video Kacaurus</strong>
+              <strong>Kacaurus Skill</strong>
               <span>Claude AI Skill</span>
             </div>
           </div>
@@ -677,14 +703,14 @@
                 <div class="mock-title">Claude AI <span>Skill</span></div>
                 <div class="mock-grid">
                   <div class="mock-box">🎬</div>
-                  <div class="mock-box">🤖</div>
-                  <div class="mock-box">🚀</div>
+                  <div class="mock-box">⚡</div>
+                  <div class="mock-box">🖼️</div>
                   <div class="mock-box">🎯</div>
                   <div class="mock-box">💎</div>
-                  <div class="mock-box">📄</div>
+                  <div class="mock-box">✨</div>
                 </div>
               </div>
-              <a onclick="downloadSkill()" class="mock-download-btn">Download Kacaurus Skill</a>
+              <a onclick="goTo('skill')" class="mock-download-btn">Lihat Skill</a>
             </div>
           </div>
 
@@ -701,8 +727,8 @@
           <div class="float-card float-bottom">
             <div class="float-icon" style="background: #10b981;">✓</div>
             <div class="float-text">
-              <strong>File Siap Unduh</strong>
-              <span>kacaurus-skill.md</span>
+              <strong>Kacaurus Skill</strong>
+              <span>Siap dilihat</span>
             </div>
           </div>
         </div>
@@ -722,13 +748,17 @@
         <div class="single-skill-wrap">
           <div class="skill-card">
             <div>
-              <span class="pill-badge" style="margin-bottom: 14px;">🎬 Claude AI Skill</span>
-              <h3>Skill Claude Mirip Video Kacaurus</h3>
-              <p>File skill khusus untuk Claude dengan gaya seperti video Kacaurus (<strong>kacaurus-skill.md</strong>). Klik tombol di bawah untuk langsung mengunduh.</p>
+              <img src="image1.png" alt="Kacaurus Skill" class="skill-preview-img" />
+              <span class="pill-badge" style="margin-bottom: 12px;">🎬 Claude AI Skill</span>
+              <h3>Kacaurus Skill</h3>
+              <div class="how-to-box">
+                <strong>Cara pakai:</strong>
+                <!-- Tulis/ubah penjelasan cara pakai Kacaurus Skill di bawah ini sesuai keinginanmu -->
+                Masukkan instruksi atau konsep konten yang ingin dibuat di Claude sesuai gaya Kacaurus, lalu ikuti langkah-langkah skill yang tersedia.
+              </div>
             </div>
-            <button onclick="downloadSkill()" class="btn-dark btn-dark-lg" style="width: fit-content;">
-              <span>⬇</span>
-              <span>Download Kacaurus Skill</span>
+            <button id="buy-skill-btn" onclick="setComingSoon()" class="btn-dark btn-dark-lg" style="width: fit-content;">
+              <span>Beli Kacaurus Skill</span>
             </button>
           </div>
         </div>
@@ -745,39 +775,10 @@
       ? rawPath.slice(0, rawPath.indexOf('index.html') + 'index.html'.length)
       : rawPath.replace(/\/$/, '') + '/index.html';
 
-    const folderUrl = cleanBaseHref.endsWith('/')
-      ? cleanBaseHref
-      : cleanBaseHref.slice(0, cleanBaseHref.lastIndexOf('/') + 1);
-
-    const fileUrl = new URL('kacaurus-skill.md', folderUrl).href;
-
-    async function downloadSkill() {
-      try {
-        const res = await fetch(fileUrl, { cache: 'no-store' });
-        if (!res.ok) {
-          const rawRes = await fetch('https://raw.githubusercontent.com/azkarailfans67-eng/skillclaude/main/kacaurus-skill.md', { cache: 'no-store' });
-          if (!rawRes.ok) throw new Error('File tidak ditemukan');
-          const text = await rawRes.text();
-          triggerBlobDownload(text, 'kacaurus-skill.md');
-          return;
-        }
-        const text = await res.text();
-        triggerBlobDownload(text, 'kacaurus-skill.md');
-      } catch (err) {
-        alert('Gagal mengunduh kacaurus-skill.md: ' + err.message);
-      }
-    }
-
-    function triggerBlobDownload(content, filename) {
-      const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    function setComingSoon() {
+      const btn = document.getElementById('buy-skill-btn');
+      btn.textContent = 'Coming Soon';
+      btn.classList.add('btn-coming-soon');
     }
 
     function setActiveView(route) {
