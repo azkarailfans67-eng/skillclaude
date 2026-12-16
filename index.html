@@ -154,18 +154,6 @@
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
     }
 
-    .btn-coming-soon {
-      background: #374151;
-      color: #f9fafb;
-      cursor: default;
-    }
-
-    .btn-coming-soon:hover {
-      background: #374151;
-      transform: none;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-    }
-
     @keyframes pageEnter {
       0% {
         opacity: 0;
@@ -693,17 +681,17 @@
           <div class="pill-badge" style="margin-left: 6px;">Claude AI Skill →</div>
           <h1>Claude AI Skill</h1>
           <p class="hero-desc">
-            Buka menu <strong>Lihat Skill</strong> untuk melihat <strong>Kacaurus Skill</strong> dan <strong>Stick Figure Skill</strong> lengkap dengan video hasil skill dari Claude yang bisa diputar maupun di-pause.
+            Buka menu <strong>Lihat Skill</strong> untuk melihat hasil video dari Claude dan mengunduh file <strong>3d-motion-update.skill</strong> serta <strong>stick-figure-3d.skill</strong>.
           </p>
 
           <div class="features-grid">
             <div class="feature-item">
               <span class="feature-icon icon-pink">🎬</span>
-              <span>Kacaurus Skill</span>
+              <span>3d-motion-update.skill</span>
             </div>
             <div class="feature-item">
               <span class="feature-icon icon-purple">✏️</span>
-              <span>Stick Figure Skill</span>
+              <span>stick-figure-3d.skill</span>
             </div>
             <div class="feature-item">
               <span class="feature-icon icon-rose">▶️</span>
@@ -774,7 +762,7 @@
             <div class="float-icon" style="background: #10b981;">✓</div>
             <div class="float-text">
               <strong>Hasil Skill Dari Claude</strong>
-              <span>video1.mp4 &amp; video2.mp4</span>
+              <span>File .skill siap diunduh</span>
             </div>
           </div>
         </div>
@@ -807,11 +795,12 @@
               <h3>Kacaurus Skill</h3>
               <div class="how-to-box">
                 <strong>Cara pakai:</strong>
-                Masukkan ide atau topik konten yang ingin dibuat di Claude sesuai gaya Kacaurus, lalu ikuti langkah-langkah skill yang digunakan.
+                Unduh file <strong>3d-motion-update.skill</strong>, lalu gunakan di Claude untuk membuat konten gerakan 3D sesuai gaya Kacaurus.
               </div>
             </div>
-            <button id="buy-kacaurus-btn" onclick="setComingSoon('buy-kacaurus-btn')" class="btn-dark btn-dark-lg" style="width: fit-content;">
-              <span>Beli Kacaurus Skill</span>
+            <button onclick="downloadSkillFile('3d-motion-update.skill')" class="btn-dark btn-dark-lg" style="width: fit-content;">
+              <span>⬇</span>
+              <span>Download 3d-motion-update.skill</span>
             </button>
           </div>
 
@@ -830,11 +819,12 @@
               <h3>Stick Figure Skill</h3>
               <div class="how-to-box">
                 <strong>Cara pakai:</strong>
-                Masukkan adegan atau konsep karakter stick figure yang ingin dibuat di Claude, lalu jalankan sesuai langkah skill.
+                Unduh file <strong>stick-figure-3d.skill</strong>, lalu gunakan di Claude untuk membuat konten karakter stick figure 3D.
               </div>
             </div>
-            <button id="buy-stickfigure-btn" onclick="setComingSoon('buy-stickfigure-btn')" class="btn-dark btn-dark-lg" style="width: fit-content;">
-              <span>Beli Stick Figure Skill</span>
+            <button onclick="downloadSkillFile('stick-figure-3d.skill')" class="btn-dark btn-dark-lg" style="width: fit-content;">
+              <span>⬇</span>
+              <span>Download stick-figure-3d.skill</span>
             </button>
           </div>
         </div>
@@ -850,6 +840,35 @@
     const baseIndexPath = rawPath.includes('index.html')
       ? rawPath.slice(0, rawPath.indexOf('index.html') + 'index.html'.length)
       : rawPath.replace(/\/$/, '') + '/index.html';
+
+    const folderUrl = cleanBaseHref.endsWith('/')
+      ? cleanBaseHref
+      : cleanBaseHref.slice(0, cleanBaseHref.lastIndexOf('/') + 1);
+
+    async function downloadSkillFile(fileName) {
+      const targetUrl = new URL(fileName, folderUrl).href;
+      try {
+        let res = await fetch(targetUrl, { cache: 'no-store' });
+        if (!res.ok) {
+          res = await fetch(`https://raw.githubusercontent.com/azkarailfans67-eng/skillclaude/main/${fileName}`, { cache: 'no-store' });
+        }
+        if (!res.ok) {
+          alert(`File ${fileName} belum ditemukan di situs. Pastikan file sudah di-upload sejajar dengan index.html.`);
+          return;
+        }
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      } catch (err) {
+        alert(`Gagal mengunduh ${fileName}: ` + err.message);
+      }
+    }
 
     function toggleVideo(videoId, btnId, statusId) {
       const video = document.getElementById(videoId);
@@ -899,12 +918,6 @@
 
     syncVideoEvents('vid-kacaurus', 'btn-toggle-kacaurus', 'status-kacaurus');
     syncVideoEvents('vid-stickfigure', 'btn-toggle-stickfigure', 'status-stickfigure');
-
-    function setComingSoon(buttonId) {
-      const btn = document.getElementById(buttonId);
-      btn.textContent = 'Coming Soon';
-      btn.classList.add('btn-coming-soon');
-    }
 
     function setActiveView(route) {
       const isSkill = route === 'skill';
