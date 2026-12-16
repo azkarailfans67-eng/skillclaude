@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skill - Skill Di Claude Gratis 100%</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #111827;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(251, 146, 60, 0.22), transparent 34%),
+        radial-gradient(circle at 86% 18%, rgba(192, 132, 252, 0.22), transparent 38%),
+        radial-gradient(circle at 75% 80%, rgba(96, 165, 250, 0.16), transparent 40%),
+        linear-gradient(180deg, #faf7ff 0%, #f7f8fc 55%, #ffffff 100%);
+      position: relative;
+    }
+
+    .bg-watermark {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(64px, 11vw, 150px);
+      font-weight: 800;
+      color: rgba(17, 24, 39, 0.035);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      line-height: 0.95;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      color: #111827;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4b5563;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #111827;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      background: rgba(255, 255, 255, 0.8);
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #141414;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-dark:hover {
+      background: #292929;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    /* HALAMAN SWITCHER */
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* HERO (Home) */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 48px;
+      padding: 36px 0 64px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #e5e7eb;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 4.6vw, 54px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: #111827;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #4b5563;
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 20px;
+      max-width: 470px;
+      margin-bottom: 34px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .feature-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .icon-pink { background: linear-gradient(135deg, #f472b6, #ec4899); }
+    .icon-purple { background: linear-gradient(135deg, #c084fc, #9333ea); }
+    .icon-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .icon-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark-lg {
+      padding: 14px 22px;
+      font-size: 15px;
+      border-radius: 13px;
+    }
+
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #111827;
+      text-decoration: none;
+      padding: 14px 22px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: background 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-light:hover {
+      background: #f9fafb;
+      transform: translateY(-2px);
+    }
+
+    .cta-note {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .visual-stage {
+      position: relative;
+      height: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-card {
+      position: absolute;
+      border-radius: 26px;
+      background: #111827;
+      padding: 10px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+    }
+
+    .phone-left {
+      width: 215px;
+      height: 365px;
+      left: 14px;
+      transform: rotate(-7deg);
+      z-index: 1;
+    }
+
+    .phone-left .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #1e1b4b, #4c1d95 55%, #ea580c);
+      padding: 18px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-right {
+      width: 215px;
+      height: 365px;
+      right: 14px;
+      transform: rotate(7deg);
+      z-index: 1;
+    }
+
+    .phone-right .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #14532d, #166534 55%, #eab308);
+      padding: 18px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-center {
+      width: 245px;
+      height: 410px;
+      z-index: 3;
+      background: #18181b;
+    }
+
+    .phone-center .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(#f1f5f9 1px, transparent 1px),
+        linear-gradient(90deg, #f1f5f9 1px, transparent 1px);
+      background-size: 16px 16px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mock-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 8px;
+      width: fit-content;
+    }
+
+    .mock-title {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #111827;
+    }
+
+    .mock-title span {
+      background: #818cf8;
+      color: #ffffff;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .mock-box {
+      height: 44px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .mock-download-btn {
+      display: block;
+      text-align: center;
+      background: #111827;
+      color: #fff;
+      text-decoration: none;
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .float-card {
+      position: absolute;
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+      z-index: 4;
+    }
+
+    .float-top {
+      top: 12px;
+      left: 34px;
+    }
+
+    .float-bottom {
+      bottom: 14px;
+      right: 10px;
+    }
+
+    .float-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .float-text strong {
+      display: block;
+      font-size: 12.5px;
+      color: #111827;
+    }
+
+    .float-text span {
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    /* HALAMAN SKILL */
+    .skill-section {
+      padding: 28px 0 72px;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .skill-header h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 10px;
+    }
+
+    .skill-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .skill-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #4b5563;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .visual-stage {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-watermark">Skill Di Claude Gratis 100%</div>
+
+  <div class="container">
+    <nav>
+      <div class="nav-left">
+        <a onclick="goTo('home')" class="logo">
+          <span class="logo-icon">S</span>
+          <span>Skill - Skill Di Claude Gratis 100%</span>
+        </a>
+        <ul class="nav-links">
+          <li><a id="nav-home" class="active" onclick="goTo('home')">Home</a></li>
+          <li><a id="nav-skill" onclick="goTo('skill')">Skill</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-right">
+        <span class="lang-pill">ID</span>
+        <button onclick="downloadSkill()" class="btn-dark">
+          <span>⬇</span>
+          <span>Download Kacaurus Skill</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HALAMAN HOME -->
+    <section id="page-home" class="page-view active">
+      <div class="hero">
+        <div>
+          <div class="pill-badge">Gratis 100% • Siap Pakai →</div>
+          <h1>Skill - Skill Di Claude Gratis 100%</h1>
+          <p class="hero-desc">
+            Akses dan unduh skill untuk Claude secara gratis 100%. Klik <strong>Download Kacaurus Skill</strong> untuk mengambil file dari dalam folder <strong>Kacaurus</strong> atau buka <strong>Lihat Skill</strong> untuk melihat daftar skill.
+          </p>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <span class="feature-icon icon-pink">⚡</span>
+              <span>Gratis 100%</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon icon-purple">📦</span>
+              <span>Paket Skill Claude</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon icon-rose">🛡️</span>
+              <span>Unduh Instan</span>
+            </div>
+            <div class="feature-item">
+              <span class="feature-icon icon-violet">✨</span>
+              <span>Siap Langsung Dipakai</span>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <button onclick="downloadSkill()" class="btn-dark btn-dark-lg">
+              <span>⬇</span>
+              <span>Download Kacaurus Skill</span>
+            </button>
+            <button onclick="goTo('skill')" class="btn-light">
+              <span>⊞</span>
+              <span>Lihat Skill</span>
+            </button>
+            <span class="cta-note">100% Gratis</span>
+          </div>
+        </div>
+
+        <div class="visual-stage">
+          <div class="float-card float-top">
+            <div class="float-icon icon-pink">⚡</div>
+            <div class="float-text">
+              <strong>Skill Claude Gratis</strong>
+              <span>100% siap digunakan</span>
+            </div>
+          </div>
+
+          <div class="phone-card phone-left">
+            <div class="screen">
+              <span class="mock-tag">Home</span>
+              <div>
+                <p style="font-size: 13px; opacity: 0.85;">Halaman Awal</p>
+                <h3 style="font-size: 20px; margin-top: 4px;">Gratis 100%</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="phone-card phone-center">
+            <div class="screen">
+              <div>
+                <p style="font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 8px;">SKILL</p>
+                <div class="mock-title">Skill di Claude <span>Gratis 100%</span></div>
+                <div class="mock-grid">
+                  <div class="mock-box">⚡</div>
+                  <div class="mock-box">🤖</div>
+                  <div class="mock-box">🚀</div>
+                  <div class="mock-box">🎯</div>
+                  <div class="mock-box">💎</div>
+                  <div class="mock-box">✨</div>
+                </div>
+              </div>
+              <a onclick="downloadSkill()" class="mock-download-btn">Download Kacaurus Skill</a>
+            </div>
+          </div>
+
+          <div class="phone-card phone-right">
+            <div class="screen">
+              <span class="mock-tag">Skill</span>
+              <div>
+                <p style="font-size: 13px; opacity: 0.85;">Koleksi</p>
+                <h3 style="font-size: 20px; margin-top: 4px;">Lihat Skill</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-bottom">
+            <div class="float-icon" style="background: #10b981;">✓</div>
+            <div class="float-text">
+              <strong>Kacaurus Ready</strong>
+              <span>Folder: Kacaurus/</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN SKILL -->
+    <section id="page-skill" class="page-view">
+      <div class="skill-section">
+        <div class="skill-header">
+          <div>
+            <div class="pill-badge">Koleksi Lengkap • Skill</div>
+            <h2>Daftar Skill Di Claude Gratis 100%</h2>
+          </div>
+          <button onclick="goTo('home')" class="btn-light">← Kembali ke Home</button>
+        </div>
+
+        <div class="skill-cards">
+          <div class="skill-card">
+            <div>
+              <span class="pill-badge" style="margin-bottom: 12px;">⚡ Paket Utama</span>
+              <h3>Kacaurus Skill Pack</h3>
+              <p>Paket lengkap skill Claude siap pakai dari dalam folder <strong>Kacaurus</strong>. Gratis 100% tanpa batas.</p>
+            </div>
+            <button onclick="downloadSkill()" class="btn-dark">
+              <span>⬇</span>
+              <span>Download Kacaurus Skill</span>
+            </button>
+          </div>
+
+          <div class="skill-card">
+            <div>
+              <span class="pill-badge" style="margin-bottom: 12px;">🤖 Otomatisasi</span>
+              <h3>Claude Workflow Skill</h3>
+              <p>Membantu mempercepat alur kerja, struktur prompt, dan instruksi otomatis di Claude.</p>
+            </div>
+            <button onclick="downloadSkill()" class="btn-dark">
+              <span>⬇</span>
+              <span>Download Kacaurus Skill</span>
+            </button>
+          </div>
+
+          <div class="skill-card">
+            <div>
+              <span class="pill-badge" style="margin-bottom: 12px;">✨ Produktivitas</span>
+              <h3>Claude Builder Skill</h3>
+              <p>Template skill untuk membuat kode, dokumen, dan analisis lebih rapi dalam satu paket.</p>
+            </div>
+            <button onclick="downloadSkill()" class="btn-dark">
+              <span>⬇</span>
+              <span>Download Kacaurus Skill</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Ambil path asli index.html (misal: /D:/Downloads/Webb/index.html)
+    const rawPath = window.location.pathname;
+    const baseIndexPath = rawPath.includes('index.html')
+      ? rawPath.slice(0, rawPath.indexOf('index.html') + 'index.html'.length)
+      : rawPath.replace(/\/$/, '') + '/index.html';
+
+    // Path asli ke file di folder Kacaurus (sejajar dengan index.html)
+    // GANTI "file-kamu.zip" sesuai nama file asli di dalam folder Kacaurus!
+    const fileUrl = new URL('Kacaurus/file-kamu.zip', window.location.protocol + '//' + window.location.host + baseIndexPath).href;
+
+    function downloadSkill() {
+      const a = document.createElement('a');
+      a.href = fileUrl;
+      a.download = '';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function setActiveView(route) {
+      const isSkill = route === 'skill';
+      document.getElementById('page-home').classList.toggle('active', !isSkill);
+      document.getElementById('page-skill').classList.toggle('active', isSkill);
+      document.getElementById('nav-home').classList.toggle('active', !isSkill);
+      document.getElementById('nav-skill').classList.toggle('active', isSkill);
+    }
+
+    function goTo(route) {
+      setActiveView(route);
+      // Jika Home: tetap .../index.html | Jika Skill: .../index.html/skill
+      const newUrl = route === 'skill' ? baseIndexPath + '/skill' : baseIndexPath;
+      history.pushState({ route }, '', newUrl);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('popstate', (e) => {
+      const route = e.state && e.state.route ? e.state.route : 'home';
+      setActiveView(route);
+    });
+  </script>
+
+</body>
+</html>
